@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Solar ROI">
+    <meta name="format-detection" content="telephone=no">
+    <title>Solar & Energy ROI Dashboard — บ้านคุณเอกรัตน์</title>
+    <style>
+        /* Modern Clean System Fonts & CSS Variables (Zero External Dependencies) */
+        :root {
+            --bg-body: #f4f7f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --amber-600: #d97706;
+            --amber-50: #fffbeb;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            --blue-50: #eff6ff;
+            --rose-600: #e11d48;
+            --rose-50: #fff1f2;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.1);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 10px;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-body);
+        }
+
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sukhumvit Set", "Noto Sans Thai", "Thonburi", "Segoe UI", Roboto, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.45;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: var(--safe-bottom);
+        }
+
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+
+        /* Header with iOS Safe Area Support */
+        .app-header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            padding-top: var(--safe-top);
+            padding-left: var(--safe-left);
+            padding-right: var(--safe-right);
+        }
+
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding-left: max(14px, var(--safe-left));
+            padding-right: max(14px, var(--safe-right));
+        }
+
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+        }
+
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1 1 260px;
+        }
+
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+        }
+
+
+        .brand-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+
+        .badge-slate {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+
+        .badge-emerald {
+            background: var(--emerald-50);
+            color: var(--emerald-700);
+            border: 1px solid #a7f3d0;
+        }
+
+
+        .badge-blue {
+            background: var(--blue-50);
+            color: var(--blue-700);
+            border: 1px solid #bfdbfe;
+        }
+
+
+        .brand-sub {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        /* Apple HIG 44px Minimum Touch Target */
+        button, .btn, select, input[type="date"], input[type="number"], input[type="text"], input[type="url"], textarea {
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+            user-select: none;
+            -webkit-user-select: none;
+            min-height: 44px;
+        }
+
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+
+        .tax-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0 12px;
+            min-height: 44px;
+            font-size: 0.85rem;
+        }
+
+
+        .tax-box label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+            font-size: 0.78rem;
+        }
+
+
+        /* 16px prevents iOS Safari auto-zoom on focus */
+        .tax-box select {
+            border: none;
+            background: transparent;
+            color: var(--emerald-700);
+            font-weight: 700;
+            font-size: 16px;
+            min-height: 42px;
+            cursor: pointer;
+            outline: none;
+        }
+
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 0 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+
+        .btn-supabase {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #0284c7;
+            color: #ffffff;
+            padding: 0 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+        }
+
+
+        .btn-supabase:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+
+        .btn-icon-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            background: #ffffff;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0 12px;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+
+        .btn-emerald {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--emerald-600);
+            color: #ffffff;
+            padding: 0 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            padding: 0 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+
+        .spinning {
+            display: inline-block;
+            animation: spin 0.9s linear infinite;
+        }
+
+
+        /* Sync Status Bar */
+        .sync-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            border-radius: var(--radius-sm);
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            font-size: 0.76rem;
+            color: #0369a1;
+        }
+
+
+        .sync-bar.warn { background: var(--amber-50); border-color: #fde68a; color: #92400e; }
+        .sync-bar.error { background: var(--rose-50); border-color: #fecdd3; color: #9f1239; }
+        .sync-bar.ok { background: var(--emerald-50); border-color: #a7f3d0; color: #065f46; }
+
+
+        .btn-mini-pill {
+            min-height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            background: rgba(2, 132, 199, 0.14);
+            color: #0369a1;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+
+        /* Filter Bar (Horizontally Scrollable on iPhone) */
+        .filter-bar {
+            border-top: 1px solid #f1f5f9;
+            padding: 10px 0 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+
+        .preset-scroll {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+            max-width: 100%;
+        }
+
+
+        .preset-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        .preset-btn {
+            padding: 0 14px;
+            min-height: 44px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: #ffffff;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+
+        .preset-btn.active {
+            background: var(--emerald-600);
+            color: #ffffff;
+            border-color: var(--emerald-600);
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);
+        }
+
+
+        .date-range-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            flex-wrap: wrap;
+        }
+
+
+        .date-input {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0 10px;
+            min-height: 44px;
+            font-size: 16px;
+            color: var(--text-primary);
+            background: var(--bg-subtle);
+            max-width: 155px;
+        }
+
+
+        .notice-banner {
+            margin-bottom: 10px;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            background: var(--amber-50);
+            border: 1px solid #fde68a;
+            color: #92400e;
+            font-size: 0.78rem;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        .notice-banner.show { display: flex; }
+
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 16px 0 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+
+        /* Responsive KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+
+        @media (max-width: 1024px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 520px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .header-actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .tax-box {
+                grid-column: 1 / -1;
+                justify-content: space-between;
+            }
+            .btn-supabase {
+                grid-column: 1 / -1;
+            }
+            .date-range-group {
+                width: 100%;
+            }
+            .date-input {
+                flex: 1;
+                max-width: none;
+                min-width: 120px;
+            }
+        }
+
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+
+        .card-hero {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
+        }
+
+
+        .card-roi {
+            border: 2px solid #a7f3d0;
+        }
+
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+
+        .kpi-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--text-secondary);
+        }
+
+
+        .card-hero .kpi-title { color: #d1fae5; }
+
+
+        .kpi-value-row {
+            margin-top: 8px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+
+        .kpi-value {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+
+        .kpi-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+
+        .kpi-sub {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+
+        .progress-track {
+            margin-top: 10px;
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+
+        .kpi-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+
+        .card-hero .kpi-footer {
+            border-top-color: rgba(255, 255, 255, 0.18);
+            color: #ecfdf5;
+        }
+
+
+        /* Responsive Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 16px;
+        }
+
+
+        @media (max-width: 960px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        .chart-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+
+        .chart-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+
+        .chart-subtitle {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+
+        .svg-wrapper {
+            width: 100%;
+            position: relative;
+        }
+
+
+        .svg-wrapper svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-top: 10px;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+
+        .mix-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+
+        .mix-box {
+            padding: 10px 6px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.74rem;
+        }
+
+
+        .mix-box-val {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+
+        .mix-box-kwh {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+
+        /* Inverter Temperature KPI Mini Cards */
+        .temp-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+
+        .temp-status-line {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+
+        .temp-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+
+        .temp-kpi-box {
+            border-radius: var(--radius-md);
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+
+        .temp-kpi-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+
+        .temp-kpi-val {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+
+
+        .temp-kpi-sub {
+            font-size: 0.68rem;
+            margin-top: 2px;
+            opacity: 0.85;
+        }
+
+
+        /* Tooltip */
+        .chart-tooltip {
+            position: fixed;
+            pointer-events: none;
+            background: rgba(15, 23, 42, 0.96);
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+            z-index: 60;
+            display: none;
+            max-width: 260px;
+        }
+
+
+        /* Daily Logs: View Switcher (Card View for iPhone / Table View for iPad & Desktop) */
+        .logs-section {
+            padding: 0;
+            overflow: hidden;
+        }
+
+
+        .logs-header-bar {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+
+        .view-toggle {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+
+        .view-toggle-btn {
+            min-height: 38px;
+            padding: 0 12px;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+
+        .view-toggle-btn.active {
+            background: #ffffff;
+            color: var(--text-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+
+        /* Mobile Card View List */
+        .cards-list-view {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 14px;
+            background: #f8fafc;
+        }
+
+
+        @media (min-width: 640px) {
+            .cards-list-view {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        .day-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+
+
+        .day-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+
+        .day-card-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 10px 0;
+            font-size: 0.76rem;
+        }
+
+
+        .day-metric-label {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+        }
+
+
+        .day-metric-val {
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-top: 1px;
+        }
+
+
+        .day-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px solid #f1f5f9;
+            font-size: 0.76rem;
+        }
+
+
+        /* Table View with Sticky Date Column */
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+            font-size: 0.8rem;
+        }
+
+
+        thead th {
+            background: #f8fafc;
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+
+        thead th:first-child,
+        tbody td:first-child,
+        tfoot td:first-child {
+            text-align: left;
+            padding-left: 14px;
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: #ffffff;
+            box-shadow: 1px 0 0 #e2e8f0;
+        }
+
+
+        thead th:first-child { background: #f8fafc; z-index: 3; }
+        tfoot td:first-child { background: #f1f5f9; }
+        tfoot tr.avg-row td:first-child { background: #ffffff; }
+
+
+        tbody td {
+            padding: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: right;
+        }
+
+
+        tfoot td {
+            padding: 11px 10px;
+            background: #f1f5f9;
+            font-weight: 700;
+            text-align: right;
+            border-top: 2px solid #cbd5e1;
+        }
+
+
+        tfoot tr.avg-row td {
+            background: #ffffff;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-top: 1px solid #e2e8f0;
+        }
+
+
+        .col-highlight { background-color: rgba(236, 253, 245, 0.55); }
+
+
+        .btn-delete {
+            min-height: 36px;
+            background: #fff1f2;
+            color: var(--rose-600);
+            padding: 0 10px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+
+        .hidden { display: none !important; }
+
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: max(12px, var(--safe-top)) max(12px, var(--safe-right)) max(12px, var(--safe-bottom)) max(12px, var(--safe-left));
+            z-index: 50;
+        }
+
+
+        .modal-backdrop.open { display: flex; }
+
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 520px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            max-height: 90dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 14px;
+        }
+
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+
+        @media (max-width: 480px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+
+        .form-group label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+
+        /* 16px prevents iOS Safari auto-zoom */
+        .form-control {
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            min-height: 44px;
+            font-size: 16px;
+            color: var(--text-primary);
+            width: 100%;
+            background: #ffffff;
+        }
+
+
+        .form-control:focus {
+            border-color: var(--emerald-600);
+            outline: none;
+        }
+
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: max(18px, calc(var(--safe-bottom) + 12px));
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.94);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            display: none;
+            align-items: center;
+            gap: 8px;
+            z-index: 70;
+            max-width: 92vw;
+            text-align: center;
+        }
+
+
+        .toast.show { display: flex; }
+
+
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            padding: 14px 0;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-box">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <div class="brand-title">
+                            <span>บ้านคุณเอกรัตน์ — ลำลูกกาคลอง 4</span>
+                            <span class="badge badge-emerald">TOU 1.3.2</span>
+                        </div>
+                        <div class="brand-sub">Solis 6kW • 6.4 kWp • แบต 16kWh (Min SOC 15%)</div>
+                    </div>
+                </div>
+
+
+                <div class="header-actions">
+                    <div class="tax-box">
+                        <label for="taxBracketSelect">ลดหย่อน 2 แสน:</label>
+                        <select id="taxBracketSelect">
+                            <option value="0">0% (฿248,000)</option>
+                            <option value="0.15">15% (฿218,000)</option>
+                            <option value="0.20" selected>20% (฿208,000)</option>
+                            <option value="0.25">25% (฿198,000)</option>
+                            <option value="0.30">30% (฿188,000)</option>
+                        </select>
+                    </div>
+
+
+                    <button type="button" id="btnRefreshSupabase" class="btn-supabase">
+                        <span id="refreshIcon">🔄</span>
+                        <span id="refreshBtnLabel">Refresh Supabase</span>
+                    </button>
+
+
+                    <button type="button" id="btnOpenSupabaseModal" class="btn-icon-outline">
+                        <span>⚙️ ตั้งค่า</span>
+                    </button>
+
+
+                    <button type="button" id="btnOpenAddModal" class="btn-primary">
+                        <span>+ เพิ่มข้อมูล</span>
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- Live Supabase Sync Status Bar -->
+            <div id="syncStatusBar" class="sync-bar">
+                <span id="syncStatusText">● ข้อมูลในเครื่อง 15 วัน (06–20 ธ.ค. 2026) • กด Refresh Supabase เพื่อดึงล่าสุด</span>
+                <button type="button" id="btnQuickPushSupabase" class="btn-mini-pill">☁️ ซิงก์ขึ้น Supabase</button>
+            </div>
+
+
+            <!-- Preset Filter Bar (Horizontally Scrollable on iPhone) -->
+            <div class="filter-bar">
+                <div class="preset-scroll" role="group" aria-label="เลือกช่วงเวลา">
+                    <button type="button" class="preset-btn" data-preset="3">3 วัน</button>
+                    <button type="button" class="preset-btn" data-preset="7">7 วัน</button>
+                    <button type="button" class="preset-btn" data-preset="15">15 วัน</button>
+                    <button type="button" class="preset-btn" data-preset="30">30 วัน</button>
+                    <button type="button" class="preset-btn active" data-preset="lifetime">Lifetime</button>
+                </div>
+
+
+                <div class="date-range-group">
+                    <input type="date" id="startDateInput" class="date-input" aria-label="วันที่เริ่มต้น">
+                    <span style="color: var(--text-muted); font-weight: 600;">ถึง</span>
+                    <input type="date" id="endDateInput" class="date-input" aria-label="วันที่สิ้นสุด">
+                </div>
+            </div>
+
+
+            <div id="partialDataBanner" class="notice-banner">
+                <span>ℹ️</span>
+                <span id="partialDataText"></span>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container main-content">
+
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <!-- 1. ค่าไฟที่ประหยัดได้ -->
+            <div class="card card-hero">
+                <div class="kpi-header">
+                    <span class="kpi-title">ค่าไฟที่ประหยัดได้ (TOU)</span>
+                    <span class="kpi-pill" id="kpi-days-badge">15 วัน</span>
+                </div>
+                <div class="kpi-value-row">
+                    <div class="kpi-value tabular-nums" id="kpi-saved-thb">฿1,581.71</div>
+                </div>
+                <div class="kpi-footer tabular-nums">
+                    <span>เฉลี่ย <strong id="kpi-avg-saved-thb">฿105.45</strong>/วัน</span>
+                    <span><strong id="kpi-monthly-est">~฿3,206</strong>/เดือน</span>
+                </div>
+            </div>
+
+
+            <!-- 2. % คืนทุนสะสม -->
+            <div class="card card-roi">
+                <div class="kpi-header">
+                    <span class="kpi-title">% คืนทุนสะสม (ROI)</span>
+                    <span class="badge badge-emerald" id="kpi-net-capex-badge">ทุน ฿208,000</span>
+                </div>
+                <div class="kpi-value-row tabular-nums">
+                    <div class="kpi-value" style="color: var(--emerald-700);" id="kpi-roi-pct">0.76%</div>
+                    <span style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 600;" id="kpi-roi-fraction">฿1,582 / ฿208k</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="kpi-roi-bar" style="width: 4.5%;"></div>
+                </div>
+                <div class="kpi-footer tabular-nums">
+                    <span>คาดคืนทุนใน:</span>
+                    <strong style="color: var(--emerald-700);" id="kpi-payback-years">5.4 ปี (1,973 วัน)</strong>
+                </div>
+            </div>
+
+
+            <!-- 3. ผลิตไฟ & ใช้ไฟรวม -->
+            <div class="card">
+                <div class="kpi-header">
+                    <span class="kpi-title">ผลิตไฟ & ใช้ไฟรวม</span>
+                    <span class="badge" style="background: var(--amber-50); color: var(--amber-600);">kWh</span>
+                </div>
+                <div class="kpi-value-row tabular-nums">
+                    <div>
+                        <span class="kpi-value" style="color: var(--amber-600);" id="kpi-total-yield">305.9</span>
+                        <span style="font-size: 0.84rem; color: var(--text-secondary); font-weight: 600;">kWh ผลิต</span>
+                    </div>
+                </div>
+                <div class="kpi-sub tabular-nums">
+                    ใช้ไฟรวม <strong id="kpi-total-load">504.6 kWh</strong> • ลดซื้อ <strong style="color: var(--emerald-700);" id="kpi-saved-kwh">294.0 kWh</strong>
+                </div>
+                <div class="kpi-footer tabular-nums">
+                    <span>พึ่งพาตนเอง:</span>
+                    <strong style="color: var(--emerald-700);" id="kpi-self-reliance">58.3%</strong>
+                </div>
+            </div>
+
+
+            <!-- 4. ค่าไฟซื้อจริง TOU -->
+            <div class="card">
+                <div class="kpi-header">
+                    <span class="kpi-title">ค่าไฟซื้อจริง TOU</span>
+                    <span class="badge badge-blue" id="kpi-import-kwh">210.6 kWh</span>
+                </div>
+                <div class="kpi-value-row tabular-nums">
+                    <div class="kpi-value" id="kpi-import-thb">฿695.63</div>
+                </div>
+                <div class="kpi-sub tabular-nums">
+                    Off-Peak <strong style="color: var(--blue-600);" id="kpi-offpeak-kwh">207.3</strong> • On-Peak <strong style="color: var(--rose-600);" id="kpi-onpeak-kwh">3.3</strong>
+                </div>
+                <div class="kpi-footer tabular-nums">
+                    <span>หลบไฟ On-Peak ได้:</span>
+                    <strong style="color: var(--blue-700);" id="kpi-avoid-onpeak-pct">98.4%</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Pure SVG Interactive Charts -->
+        <section class="charts-grid">
+            <div class="card">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">ค่าไฟที่ประหยัดได้รายวัน & % คืนทุนสะสม</h2>
+                        <p class="chart-subtitle">แตะที่แท่งกราฟเพื่อดูตัวเลขแต่ละวัน (เรตประหยัด ฿5.38/หน่วย)</p>
+                    </div>
+                </div>
+                <div class="svg-wrapper" id="roiSvgContainer"></div>
+                <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-dot" style="background: #10b981;"></span> ประหยัดรายวัน (฿)</span>
+                    <span class="legend-item"><span class="legend-dot" style="background: #1d4ed8; border-radius: 50%;"></span> % คืนทุนสะสม (ROI %)</span>
+                </div>
+            </div>
+
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">สัดส่วนแหล่งพลังงานที่ใช้</h2>
+                        <p class="chart-subtitle">ประสิทธิภาพแบต 16 kWh ในการหลบไฟช่วง On-Peak</p>
+                    </div>
+                </div>
+                <div class="svg-wrapper" id="donutSvgContainer" style="max-width: 260px; margin: 0 auto;"></div>
+                <div class="mix-grid tabular-nums">
+                    <div class="mix-box" style="background: var(--emerald-50);">
+                        <div>โซลาร์+แบต</div>
+                        <div class="mix-box-val" style="color: var(--emerald-700);" id="mix-solar-pct">58.3%</div>
+                        <div class="mix-box-kwh" id="mix-solar-kwh">294.0 kWh</div>
+                    </div>
+                    <div class="mix-box" style="background: var(--blue-50);">
+                        <div>Off-Peak</div>
+                        <div class="mix-box-val" style="color: var(--blue-700);" id="mix-offpeak-pct">41.1%</div>
+                        <div class="mix-box-kwh" id="mix-offpeak-kwh">207.3 kWh</div>
+                    </div>
+                    <div class="mix-box" style="background: var(--rose-50);">
+                        <div>On-Peak</div>
+                        <div class="mix-box-val" style="color: var(--rose-600);" id="mix-onpeak-pct">0.7%</div>
+                        <div class="mix-box-kwh" id="mix-onpeak-kwh">3.3 kWh</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Inverter Temperature Monitoring Card (Pure SVG + Live Supabase public.solar_telemetry) -->
+        <section class="card" id="inverterTempSection">
+            <div class="chart-header">
+                <div>
+                    <h2 class="chart-title">🌡️ อุณหภูมิอินเวอร์เตอร์รายชั่วโมง (Solis S6-EH1P6K-L-PLUS)</h2>
+                    <p class="chart-subtitle">ดึงข้อมูลสดจากตาราง <code>public.solar_telemetry</code> ใน Supabase • แตะจุดบนกราฟเพื่อดูค่า</p>
+                </div>
+                <div class="temp-controls">
+                    <input type="date" id="tempDateInput" class="date-input" aria-label="เลือกวันที่ดูอุณหภูมิ" style="max-width: 155px;">
+                    <button type="button" id="btnRefreshTemp" class="btn-icon-outline" style="min-height:44px;">
+                        <span id="tempRefreshIcon">🔄</span>
+                        <span>ดึงอุณหภูมิ</span>
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="temp-status-line">
+                <span id="tempStatusText">● กำลังเตรียมข้อมูลอุณหภูมิจาก Supabase...</span>
+                <span class="badge badge-slate">SN: 103173A265090886</span>
+            </div>
+
+
+            <div class="temp-kpi-grid tabular-nums">
+                <div class="temp-kpi-box" style="background: var(--blue-50); color: var(--blue-700);">
+                    <div class="temp-kpi-label">ต่ำสุด (Min)</div>
+                    <div class="temp-kpi-val" id="kpiTempMin">--°C</div>
+                    <div class="temp-kpi-sub" id="kpiTempMinTime">--:-- น.</div>
+                </div>
+                <div class="temp-kpi-box" style="background: var(--amber-50); color: var(--amber-600);">
+                    <div class="temp-kpi-label">เฉลี่ย (Avg)</div>
+                    <div class="temp-kpi-val" id="kpiTempAvg">--°C</div>
+                    <div class="temp-kpi-sub" id="kpiTempCount">0 จุดข้อมูล</div>
+                </div>
+                <div class="temp-kpi-box" style="background: var(--rose-50); color: var(--rose-600);">
+                    <div class="temp-kpi-label">สูงสุด (Max)</div>
+                    <div class="temp-kpi-val" id="kpiTempMax">--°C</div>
+                    <div class="temp-kpi-sub" id="kpiTempMaxTime">--:-- น.</div>
+                </div>
+            </div>
+
+
+            <div class="svg-wrapper" id="tempSvgContainer"></div>
+            <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot" style="background: #f59e0b; border-radius: 50%;"></span> อุณหภูมิอินเวอร์เตอร์ (°C)</span>
+                <span class="legend-item"><span class="legend-dot" style="background: #dc2626; height: 2px; border-radius: 0;"></span> เกณฑ์เฝ้าระวังความร้อนสูง (65°C)</span>
+            </div>
+        </section>
+
+
+        <!-- Daily Logs Section with Card / Table Switcher -->
+        <section class="card logs-section">
+            <div class="logs-header-bar">
+                <div>
+                    <h2 class="chart-title">บันทึกรายวัน (ล่าสุดขึ้นก่อน)</h2>
+                    <p class="chart-subtitle">On-Peak ฿6.63 • Off-Peak ฿3.25 • ประหยัดอ้างอิง ฿5.38/หน่วย</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div class="view-toggle" role="group" aria-label="สลับมุมมอง">
+                        <button type="button" class="view-toggle-btn" id="btnViewCards" data-view="cards">📱 การ์ด</button>
+                        <button type="button" class="view-toggle-btn" id="btnViewTable" data-view="table">📊 ตาราง</button>
+                    </div>
+                    <button type="button" id="btnResetDefault" class="btn-secondary" style="min-height:40px;">รีเซ็ต 15 วัน</button>
+                </div>
+            </div>
+
+
+            <!-- Card View (Default on iPhone) -->
+            <div id="cardsListView" class="cards-list-view tabular-nums"></div>
+
+
+            <!-- Table View (Default on iPad/Desktop) -->
+            <div id="tableListView" class="table-scroll hidden">
+                <table class="tabular-nums">
+                    <thead>
+                        <tr>
+                            <th>วันที่ / TOU</th>
+                            <th>ผลิต<br>(kWh)</th>
+                            <th>ใช้รวม<br>(kWh)</th>
+                            <th>ชาร์จ/จ่าย<br>(kWh)</th>
+                            <th>ซื้อรวม<br>(kWh)</th>
+                            <th style="color: var(--rose-600);">On-Peak</th>
+                            <th style="color: var(--blue-600);">Off-Peak</th>
+                            <th>ค่าไฟ TOU<br>(฿)</th>
+                            <th style="color: var(--emerald-700);">ลดซื้อ<br>(kWh/%)</th>
+                            <th class="col-highlight" style="color: var(--emerald-700);">ประหยัด/วัน<br>(฿)</th>
+                            <th class="col-highlight" style="color: var(--emerald-700);">สะสม<br>(฿)</th>
+                            <th class="col-highlight" style="color: var(--blue-700);">ROI %</th>
+                            <th style="text-align:center;">SOC</th>
+                            <th style="text-align:center;">จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody"></tbody>
+                    <tfoot id="logTableFoot"></tfoot>
+                </table>
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>สถานี: <strong>PSC - บ้านคุณเอกรัตน์ - ลำลูกกาคลอง 4</strong> (ID: 36CC03)</div>
+            <div>e-Tax Invoice: INV2026120002 • ลงทุนรวม ฿248,000</div>
+        </div>
+    </footer>
+
+
+    <!-- Floating SVG Tooltip -->
+    <div id="chartTooltip" class="chart-tooltip"></div>
+
+
+    <!-- Modal: Add Daily Log -->
+    <div id="addLogModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 style="font-size: 1rem; font-weight: 700;">เพิ่มข้อมูลรายวัน</h3>
+                <button type="button" id="btnCloseModalX" style="background:none;font-size:1.25rem;color:var(--text-secondary);min-width:44px;">✕</button>
+            </div>
+            <form id="addLogForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="inpDate">วันที่ *</label>
+                        <input type="date" id="inpDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inpDayType">ประเภทวัน TOU</label>
+                        <select id="inpDayType" class="form-control">
+                            <option value="auto">อัตโนมัติ (จ.-ศ. / ส.-อา.)</option>
+                            <option value="weekday">วันธรรมดา</option>
+                            <option value="holiday">วันหยุด / นักขัตฤกษ์</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="inpYield">ผลิตไฟ Yield (kWh) *</label>
+                        <input type="number" id="inpYield" step="0.1" min="0" placeholder="21.5" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inpCons">ใช้รวม Consumption (kWh) *</label>
+                        <input type="number" id="inpCons" step="0.1" min="0" placeholder="32.0" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="inpCharge">ชาร์จแบต Charge (kWh)</label>
+                        <input type="number" id="inpCharge" step="0.1" min="0" value="14.5" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inpDischarge">จ่ายแบต Discharge (kWh)</label>
+                        <input type="number" id="inpDischarge" step="0.1" min="0" value="13.8" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="inpOnPeak" style="color:var(--rose-600);">On-Peak (kWh) *</label>
+                        <input type="number" id="inpOnPeak" step="0.1" min="0" value="0.0" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inpOffPeak" style="color:var(--blue-600);">Off-Peak (kWh) *</label>
+                        <input type="number" id="inpOffPeak" step="0.1" min="0" placeholder="14.0" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="inpPeakSoc">Peak SOC (%)</label>
+                        <input type="number" id="inpPeakSoc" min="15" max="100" value="100" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inpNotes">หมายเหตุ</label>
+                        <input type="text" id="inpNotes" placeholder="แดดดี ชาร์จเต็ม" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btnCancelModal" class="btn-secondary">ยกเลิก</button>
+                    <button type="submit" class="btn-emerald">บันทึกข้อมูล</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Modal: Supabase Config -->
+    <div id="supabaseModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 style="font-size: 1rem; font-weight: 700;">⚙️ ตั้งค่า Supabase</h3>
+                <button type="button" id="btnCloseSbModalX" style="background:none;font-size:1.25rem;color:var(--text-secondary);min-width:44px;">✕</button>
+            </div>
+            <form id="supabaseConfigForm">
+                <div class="form-group" style="margin-bottom:10px;">
+                    <label for="inpSbUrl">Supabase Project URL</label>
+                    <input type="url" id="inpSbUrl" class="form-control" required>
+                </div>
+                <div class="form-group" style="margin-bottom:10px;">
+                    <label for="inpSbKey">API Key (Anon Key)</label>
+                    <textarea id="inpSbKey" rows="3" class="form-control" style="font-family:monospace;font-size:13px;" required></textarea>
+                </div>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;font-size:0.76rem;color:#475569;margin-bottom:12px;">
+                    <strong>สถานะ:</strong> <span id="sbModalStatusDetail">พร้อมเชื่อมต่อ</span>
+                </div>
+                <div class="modal-actions" style="justify-content:space-between;">
+                    <button type="button" id="btnPushLogsInModal" class="btn-secondary" style="color:#0369a1;background:#e0f2fe;">☁️ อัปโหลดขึ้น DB</button>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" id="btnResetSbConfig" class="btn-secondary">ค่าเริ่มต้น</button>
+                        <button type="submit" class="btn-supabase">บันทึก & Refresh</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="toastMsg" class="toast">
+        <span style="width:8px;height:8px;border-radius:50%;background:#10b981;flex-shrink:0;"></span>
+        <span id="toastText"></span>
+    </div>
+
+
+    <script>
+        (function () {
+            "use strict";
+
+
+            var GROSS_CAPEX = 248000;
+            var TAX_DEDUCTION_CAP = 200000;
+            var SAVING_RATE_THB = 5.38;
+            var ON_PEAK_RATE_THB = 6.63;
+            var OFF_PEAK_RATE_THB = 3.25;
+            var INVERTER_SN = "103173A265090886";
+            var STORAGE_KEY = "psc_solar_logs_v5";
+            var SB_CONFIG_KEY = "psc_supabase_cfg_v1";
+
+
+            var DEFAULT_SB_URL = "https://bopmxaeijkqywojdbeyo.supabase.co";
+            var DEFAULT_SB_KEY = "";
+            var THAI_HOLIDAYS_2026 = { "2026-12-05": true, "2026-12-10": true, "2026-12-31": true };
+
+
+            // Verified 15-Day Dataset (2026-12-06 to 2026-12-20)
+            var DEFAULT_LOGS = [
+                // [Approach A] Personal solar/billing logs removed from public repository.
+                // Sync from Supabase or add entries locally (saved in browser localStorage).
+            ];
+
+
+            // Fallback hourly inverter temperature for 2026-12-21 (synced to public.solar_telemetry)
+            var FALLBACK_TEMP_2026_12_21 = [
+                // [Approach A] Household telemetry fallback removed from public repository.
+            ];
+
+
+            var state = {
+                logs: [],
+                preset: "lifetime",
+                taxRate: 0.20,
+                viewMode: window.innerWidth < 768 ? "cards" : "table",
+                sbUrl: DEFAULT_SB_URL,
+                sbKey: DEFAULT_SB_KEY,
+                isSyncing: false,
+                isTempSyncing: false
+            };
+
+
+            function cloneDefaults() {
+                return DEFAULT_LOGS.map(function (r) { return Object.assign({}, r); });
+            }
+
+
+            function loadState() {
+                try {
+                    var sbRaw = window.localStorage.getItem(SB_CONFIG_KEY);
+                    if (sbRaw) {
+                        var sb = JSON.parse(sbRaw);
+                        if (sb.url) state.sbUrl = sb.url;
+                        if (sb.key) state.sbKey = sb.key;
+                    }
+                } catch (e) {}
+
+
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    var parsed = raw ? JSON.parse(raw) : null;
+                    state.logs = (Array.isArray(parsed) && parsed.length > 0) ? parsed : cloneDefaults();
+                } catch (e) {
+                    state.logs = cloneDefaults();
+                }
+                state.logs.sort(function (a, b) { return a.date.localeCompare(b.date); });
+            }
+
+
+            function persistLogs() {
+                try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.logs)); } catch (e) {}
+            }
+
+
+            function persistSb() {
+                try { window.localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({ url: state.sbUrl, key: state.sbKey })); } catch (e) {}
+            }
+
+
+            function fmtThb(n) {
+                return "฿" + Number(n).toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+
+            function formatThaiDayLabel(dateStr) {
+                var days = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+                var d = new Date(dateStr + "T00:00:00");
+                if (isNaN(d.getTime())) return dateStr;
+                return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + " (" + days[d.getDay()] + ")";
+            }
+
+
+            function getThaiTodayStr() {
+                try {
+                    return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
+                } catch (e) {
+                    return "2026-12-21";
+                }
+            }
+
+
+            function formatThaiTime(isoStr) {
+                var d = new Date(isoStr);
+                if (isNaN(d.getTime())) return isoStr;
+                return d.toLocaleTimeString("th-TH", { timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit", hour12: false });
+            }
+
+
+            function inferTou(dateStr, choice) {
+                if (choice === "holiday") return { touType: "วันหยุด (Off-Peak)", isHoliday: true };
+                if (choice === "weekday") return { touType: "วันธรรมดา", isHoliday: false };
+                var d = new Date(dateStr + "T00:00:00");
+                var isW = !isNaN(d.getTime()) && (d.getDay() === 0 || d.getDay() === 6);
+                var isH = Boolean(THAI_HOLIDAYS_2026[dateStr]) || isW;
+                return { touType: isH ? "วันหยุด (Off-Peak)" : "วันธรรมดา", isHoliday: isH };
+            }
+
+
+            function getTimeStr() {
+                var now = new Date();
+                return String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+            }
+
+
+            function setSyncStatus(mode, text) {
+                var bar = document.getElementById("syncStatusBar");
+                var lbl = document.getElementById("syncStatusText");
+                var det = document.getElementById("sbModalStatusDetail");
+                if (bar) bar.className = "sync-bar" + (mode ? " " + mode : "");
+                if (lbl) lbl.textContent = text;
+                if (det) det.textContent = text;
+            }
+
+
+            function showToast(msg) {
+                var t = document.getElementById("toastMsg");
+                document.getElementById("toastText").textContent = msg;
+                t.classList.add("show");
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3000);
+            }
+
+
+            function setViewMode(mode) {
+                state.viewMode = mode;
+                var cardsEl = document.getElementById("cardsListView");
+                var tableEl = document.getElementById("tableListView");
+                var btnC = document.getElementById("btnViewCards");
+                var btnT = document.getElementById("btnViewTable");
+                if (mode === "cards") {
+                    cardsEl.classList.remove("hidden");
+                    tableEl.classList.add("hidden");
+                    btnC.classList.add("active");
+                    btnT.classList.remove("active");
+                } else {
+                    cardsEl.classList.add("hidden");
+                    tableEl.classList.remove("hidden");
+                    btnT.classList.add("active");
+                    btnC.classList.remove("active");
+                }
+            }
+
+
+            /* ===== Live Inverter Temperature from Supabase (public.solar_telemetry) ===== */
+            function renderInverterTempChart(points, dateStr) {
+                var box = document.getElementById("tempSvgContainer");
+                if (!points || !points.length) {
+                    document.getElementById("kpiTempMin").textContent = "--°C";
+                    document.getElementById("kpiTempMinTime").textContent = "--:-- น.";
+                    document.getElementById("kpiTempAvg").textContent = "--°C";
+                    document.getElementById("kpiTempCount").textContent = "0 จุดข้อมูล";
+                    document.getElementById("kpiTempMax").textContent = "--°C";
+                    document.getElementById("kpiTempMaxTime").textContent = "--:-- น.";
+                    box.innerHTML = '<div style="padding:32px 12px;text-align:center;color:var(--text-muted);font-size:0.84rem;background:#f8fafc;border-radius:12px;border:1px dashed var(--border-color);">ไม่พบข้อมูลอุณหภูมิของวันที่ ' + dateStr + ' ในตาราง public.solar_telemetry</div>';
+                    return;
+                }
+
+
+                var minPt = points[0], maxPt = points[0], sum = 0;
+                points.forEach(function (p) {
+                    sum += p.temp;
+                    if (p.temp < minPt.temp) minPt = p;
+                    if (p.temp > maxPt.temp) maxPt = p;
+                });
+                var avgVal = sum / points.length;
+
+
+                document.getElementById("kpiTempMin").textContent = minPt.temp.toFixed(1) + "°C";
+                document.getElementById("kpiTempMinTime").textContent = minPt.time + " น.";
+                document.getElementById("kpiTempAvg").textContent = avgVal.toFixed(1) + "°C";
+                document.getElementById("kpiTempCount").textContent = points.length + " จุดข้อมูล";
+                document.getElementById("kpiTempMax").textContent = maxPt.temp.toFixed(1) + "°C";
+                document.getElementById("kpiTempMaxTime").textContent = maxPt.time + " น.";
+
+
+                var W = 920, H = 260, pL = 50, pR = 24, pT = 24, pB = 38;
+                var pW = W - pL - pR, pH = H - pT - pB;
+                var minY = Math.floor(Math.min(38, minPt.temp - 3));
+                var maxY = Math.ceil(Math.max(66, maxPt.temp + 3));
+                var spanY = Math.max(1, maxY - minY);
+
+
+                function getY(v) { return pT + pH - ((v - minY) / spanY) * pH; }
+                function getX(i) {
+                    if (points.length === 1) return pL + pW / 2;
+                    return pL + (i / (points.length - 1)) * pW;
+                }
+
+
+                var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">'];
+                // Horizontal gridlines
+                for (var t = 0; t <= 4; t++) {
+                    var val = minY + (t / 4) * spanY;
+                    var y = getY(val);
+                    out.push('<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-dasharray="' + (t ? '3,3' : '0') + '"/>');
+                    out.push('<text x="' + (pL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">' + Math.round(val) + '°C</text>');
+                }
+
+
+                // 65°C warning threshold line
+                if (65 >= minY && 65 <= maxY) {
+                    var wy = getY(65);
+                    out.push('<line x1="' + pL + '" y1="' + wy.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + wy.toFixed(1) + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.85"/>');
+                    out.push('<text x="' + (W - pR - 4) + '" y="' + (wy - 5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#dc2626" font-weight="700">เกณฑ์เฝ้าระวัง 65°C</text>');
+                }
+
+
+                // Area & Line path
+                var linePts = points.map(function (p, i) { return getX(i).toFixed(1) + "," + getY(p.temp).toFixed(1); });
+                var baseY = (pT + pH).toFixed(1);
+                var areaPath = "M " + getX(0).toFixed(1) + "," + baseY + " L " + linePts.join(" L ") + " L " + getX(points.length - 1).toFixed(1) + "," + baseY + " Z";
+                out.push('<path d="' + areaPath + '" fill="rgba(245, 158, 11, 0.16)"/>');
+                if (points.length > 1) {
+                    out.push('<polyline fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="' + linePts.join(" ") + '"/>');
+                }
+
+
+                // Points, X labels, and interactive hover/touch zones
+                var labelStep = points.length > 16 ? Math.ceil(points.length / 12) : 1;
+                points.forEach(function (p, i) {
+                    var cx = getX(i), cy = getY(p.temp);
+                    var dotColor = p.temp >= 60 ? "#dc2626" : "#f59e0b";
+                    out.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="' + dotColor + '" stroke="#fff" stroke-width="1.6"/>');
+                    if (i % labelStep === 0 || i === points.length - 1) {
+                        out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="600">' + p.time + '</text>');
+                    }
+                    var zoneW = points.length > 1 ? pW / (points.length - 1) : pW;
+                    var tip = "<strong>" + dateStr + " • " + p.time + " น.</strong><br>อุณหภูมิ: <b style='color:#fbbf24'>" + p.temp.toFixed(1) + " °C</b>";
+                    out.push('<rect class="svg-tip-zone" data-tip="' + encodeURIComponent(tip) + '" x="' + (cx - zoneW / 2).toFixed(1) + '" y="' + pT + '" width="' + zoneW.toFixed(1) + '" height="' + pH + '" fill="transparent" style="cursor:pointer"/>');
+                });
+
+
+                out.push('</svg>');
+                box.innerHTML = out.join("");
+            }
+
+
+            function loadInverterTemp(dateStr, silent) {
+                if (state.isTempSyncing) return;
+                state.isTempSyncing = true;
+                var icon = document.getElementById("tempRefreshIcon");
+                var statusEl = document.getElementById("tempStatusText");
+                if (icon) icon.classList.add("spinning");
+                if (statusEl) statusEl.textContent = "● กำลังดึงอุณหภูมิวันที่ " + dateStr + " จาก public.solar_telemetry...";
+
+
+                var startIso = encodeURIComponent(dateStr + "T00:00:00+07:00");
+                var endIso = encodeURIComponent(dateStr + "T23:59:59+07:00");
+                var url = state.sbUrl.replace(/\/+$/, "") +
+                    "/rest/v1/solar_telemetry?select=recorded_at,inverter_temp_c" +
+                    "&inverter_sn=eq." + INVERTER_SN +
+                    "&recorded_at=gte." + startIso +
+                    "&recorded_at=lte." + endIso +
+                    "&inverter_temp_c=not.is.null" +
+                    "&order=recorded_at.asc";
+
+
+                fetch(url, {
+                    method: "GET",
+                    headers: { "apikey": state.sbKey, "Authorization": "Bearer " + state.sbKey, "Accept": "application/json" }
+                })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then(function (rows) {
+                    if (Array.isArray(rows) && rows.length > 0) {
+                        var points = rows.map(function (r) {
+                            return { time: formatThaiTime(r.recorded_at), temp: Number(r.inverter_temp_c) };
+                        });
+                        renderInverterTempChart(points, dateStr);
+                        statusEl.textContent = "● ดึงสดจาก Supabase แล้ว (" + points.length + " จุดข้อมูล) • " + getTimeStr() + " น.";
+                        if (!silent) showToast("อัปเดตอุณหภูมิอินเวอร์เตอร์แล้ว");
+                    } else if (dateStr === "2026-12-21") {
+                        renderInverterTempChart(FALLBACK_TEMP_2026_12_21, dateStr);
+                        statusEl.textContent = "● ยังไม่พบข้อมูลจาก API ใช้ข้อมูลสำรอง 21/12/2026 (" + FALLBACK_TEMP_2026_12_21.length + " จุดข้อมูล)";
+                    } else {
+                        renderInverterTempChart([], dateStr);
+                        statusEl.textContent = "● ไม่พบข้อมูลอุณหภูมิของวันที่ " + dateStr + " ใน Supabase";
+                    }
+                })
+                .catch(function (err) {
+                    if (dateStr === "2026-12-21") {
+                        renderInverterTempChart(FALLBACK_TEMP_2026_12_21, dateStr);
+                        statusEl.textContent = "● เชื่อมต่อ Supabase ไม่ได้ (" + err.message + ") • แสดงข้อมูลสำรอง 21/12/2026";
+                    } else {
+                        renderInverterTempChart([], dateStr);
+                        statusEl.textContent = "● ดึงข้อมูลอุณหภูมิไม่สำเร็จ (" + err.message + ")";
+                    }
+                    if (!silent) showToast("ดึงอุณหภูมิจาก Supabase ไม่สำเร็จ");
+                })
+                .finally(function () {
+                    state.isTempSyncing = false;
+                    if (icon) icon.classList.remove("spinning");
+                });
+            }
+
+
+            function refreshFromSupabase(silent) {
+                if (state.isSyncing) return;
+                state.isSyncing = true;
+                var btn = document.getElementById("btnRefreshSupabase");
+                var icon = document.getElementById("refreshIcon");
+                var lbl = document.getElementById("refreshBtnLabel");
+                btn.disabled = true;
+                icon.classList.add("spinning");
+                lbl.textContent = "กำลังซิงก์...";
+
+
+                var url = state.sbUrl.replace(/\/+$/, "") + "/rest/v1/solar_daily_summary?select=*&order=summary_date.asc";
+                fetch(url, {
+                    method: "GET",
+                    headers: { "apikey": state.sbKey, "Authorization": "Bearer " + state.sbKey, "Accept": "application/json" }
+                })
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then(function (rows) {
+                    if (!Array.isArray(rows) || rows.length === 0) {
+                        setSyncStatus("warn", "เชื่อมต่อสำเร็จ (0 แถว) • แสดงข้อมูลในเครื่อง " + state.logs.length + " วัน");
+                        if (!silent) showToast("เชื่อมต่อสำเร็จ แต่ยังไม่มีข้อมูลในตาราง");
+                        return;
+                    }
+                    var map = {};
+                    state.logs.forEach(function (item) { map[item.date] = item; });
+                    rows.forEach(function (row) {
+                        if (!row.summary_date) return;
+                        var ds = String(row.summary_date).slice(0, 10);
+                        var ex = map[ds];
+                        var meta = inferTou(ds, "auto");
+                        var imp = Number(row.grid_import_kwh) || (ex ? ex.onPeak + ex.offPeak : 0);
+                        var onP = (row.grid_import_on_peak_kwh != null) ? Number(row.grid_import_on_peak_kwh) : (ex ? ex.onPeak : 0);
+                        var offP = (row.grid_import_off_peak_kwh != null) ? Number(row.grid_import_off_peak_kwh) : Math.max(0, Number((imp - onP).toFixed(2)));
+                        map[ds] = {
+                            date: ds,
+                            dayLabel: formatThaiDayLabel(ds),
+                            touType: ex ? ex.touType : meta.touType,
+                            isHoliday: ex ? ex.isHoliday : meta.isHoliday,
+                            yield: Number(row.pv_yield_kwh) || (ex ? ex.yield : 0),
+                            consumption: Number(row.load_consume_kwh) || (ex ? ex.consumption : 0),
+                            charge: Number(row.batt_charge_kwh) || (ex ? ex.charge : 0),
+                            discharge: Number(row.batt_discharge_kwh) || (ex ? ex.discharge : 0),
+                            onPeak: onP,
+                            offPeak: offP,
+                            peakSoc: Number(row.max_soc_pct) || (ex ? ex.peakSoc : 100)
+                        };
+                    });
+                    state.logs = Object.keys(map).sort().map(function (k) { return map[k]; });
+                    persistLogs();
+                    applyPreset(state.preset === "custom" ? "lifetime" : state.preset);
+                    setSyncStatus("ok", "● ซิงก์จาก Supabase แล้ว (" + rows.length + " วัน) • " + getTimeStr());
+                    if (!silent) showToast("อัปเดตข้อมูลล่าสุดจาก Supabase แล้ว");
+                })
+                .catch(function (err) {
+                    setSyncStatus("error", "● ดึง Supabase ไม่สำเร็จ (" + err.message + ") • แสดงข้อมูลในเครื่อง " + state.logs.length + " วัน");
+                    if (!silent) showToast("เชื่อมต่อ Supabase ไม่สำเร็จ");
+                })
+                .finally(function () {
+                    state.isSyncing = false;
+                    btn.disabled = false;
+                    icon.classList.remove("spinning");
+                    lbl.textContent = "Refresh Supabase";
+                });
+            }
+
+
+            function pushLogsToSupabase() {
+                if (state.isSyncing) return;
+                state.isSyncing = true;
+                setSyncStatus("", "กำลังอัปโหลด " + state.logs.length + " วันขึ้น Supabase...");
+                var payload = state.logs.map(function (it) {
+                    var imp = Number((it.onPeak + it.offPeak).toFixed(2));
+                    var saved = Math.max(0, Number((it.consumption - imp).toFixed(2)));
+                    return {
+                        summary_date: it.date,
+                        pv_yield_kwh: it.yield,
+                        load_consume_kwh: it.consumption,
+                        grid_import_kwh: imp,
+                        grid_import_on_peak_kwh: it.onPeak,
+                        grid_import_off_peak_kwh: it.offPeak,
+                        grid_export_kwh: 0,
+                        batt_charge_kwh: it.charge,
+                        batt_discharge_kwh: it.discharge,
+                        max_soc_pct: it.peakSoc,
+                        min_soc_pct: 15,
+                        self_sufficiency_pct: it.consumption > 0 ? Number(((saved / it.consumption) * 100).toFixed(2)) : 0,
+                        tou_import_cost_thb: Number(((it.onPeak * ON_PEAK_RATE_THB) + (it.offPeak * OFF_PEAK_RATE_THB)).toFixed(2)),
+                        estimated_savings_thb: Number((saved * SAVING_RATE_THB).toFixed(2))
+                    };
+                });
+                fetch(state.sbUrl.replace(/\/+$/, "") + "/rest/v1/solar_daily_summary?on_conflict=summary_date", {
+                    method: "POST",
+                    headers: {
+                        "apikey": state.sbKey,
+                        "Authorization": "Bearer " + state.sbKey,
+                        "Content-Type": "application/json",
+                        "Prefer": "resolution=merge-duplicates,return=representation"
+                    },
+                    body: JSON.stringify(payload)
+                })
+                .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+                .then(function () {
+                    setSyncStatus("ok", "● อัปโหลดขึ้น Supabase สำเร็จ (" + payload.length + " วัน) • " + getTimeStr());
+                    showToast("ซิงก์ข้อมูล " + payload.length + " วันขึ้น Supabase เรียบร้อย");
+                })
+                .catch(function (err) {
+                    setSyncStatus("error", "● อัปโหลดไม่สำเร็จ (" + err.message + ")");
+                    showToast("อัปโหลดขึ้น Supabase ไม่สำเร็จ");
+                })
+                .finally(function () { state.isSyncing = false; });
+            }
+
+
+            function enrichLogs(logs, netCapex) {
+                var cumSaved = 0;
+                return logs.map(function (it) {
+                    var imp = Number((it.onPeak + it.offPeak).toFixed(2));
+                    var savedKwh = Math.max(0, Number((it.consumption - imp).toFixed(2)));
+                    var pct = it.consumption > 0 ? (savedKwh / it.consumption) * 100 : 0;
+                    var impCost = Number(((it.onPeak * ON_PEAK_RATE_THB) + (it.offPeak * OFF_PEAK_RATE_THB)).toFixed(2));
+                    var savedThb = Number((savedKwh * SAVING_RATE_THB).toFixed(2));
+                    cumSaved = Number((cumSaved + savedThb).toFixed(2));
+                    return Object.assign({}, it, {
+                        totalImport: imp,
+                        savedKwh: savedKwh,
+                        selfReliancePct: pct,
+                        importCostThb: impCost,
+                        savedThb: savedThb,
+                        cumSavedThb: cumSaved,
+                        cumRoiPct: netCapex > 0 ? (cumSaved / netCapex) * 100 : 0
+                    });
+                });
+            }
+
+
+            function applyPreset(preset) {
+                state.preset = preset;
+                document.querySelectorAll(".preset-btn").forEach(function (b) {
+                    b.classList.toggle("active", b.getAttribute("data-preset") === preset);
+                });
+                if (!state.logs.length) return;
+                var latest = state.logs[state.logs.length - 1].date;
+                var earliest = state.logs[0].date;
+                var start = earliest;
+                if (preset !== "lifetime") {
+                    var d = new Date(latest + "T00:00:00");
+                    d.setDate(d.getDate() - (parseInt(preset, 10) - 1));
+                    var calc = d.toISOString().split("T")[0];
+                    start = calc < earliest ? earliest : calc;
+                }
+                document.getElementById("startDateInput").value = start;
+                document.getElementById("endDateInput").value = latest;
+
+
+                var banner = document.getElementById("partialDataBanner");
+                if ((preset === "15" || preset === "30") && state.logs.length < parseInt(preset, 10)) {
+                    document.getElementById("partialDataText").textContent = "เลือกดู " + preset + " วัน แต่มีข้อมูลจริงสะสม " + state.logs.length + " วัน จึงแสดงทั้งหมดที่มี";
+                    banner.classList.add("show");
+                } else {
+                    banner.classList.remove("show");
+                }
+                renderAll();
+            }
+
+
+            function renderAll() {
+                var netCapex = GROSS_CAPEX - (TAX_DEDUCTION_CAP * state.taxRate);
+                var enriched = enrichLogs(state.logs, netCapex);
+                var s = document.getElementById("startDateInput").value;
+                var e = document.getElementById("endDateInput").value;
+                var active = enriched.filter(function (r) { return (!s || r.date >= s) && (!e || r.date <= e); });
+                if (!active.length) active = enriched;
+
+
+                var n = active.length;
+                var sumY = 0, sumC = 0, sumCh = 0, sumDi = 0, sumOn = 0, sumOff = 0, sumImpB = 0, sumSvK = 0, sumSvB = 0;
+                active.forEach(function (r) {
+                    sumY += r.yield; sumC += r.consumption; sumCh += r.charge; sumDi += r.discharge;
+                    sumOn += r.onPeak; sumOff += r.offPeak; sumImpB += r.importCostThb;
+                    sumSvK += r.savedKwh; sumSvB += r.savedThb;
+                });
+                var sumImpK = sumOn + sumOff;
+                var avgSvB = n ? sumSvB / n : 0;
+                var selfPct = sumC > 0 ? (sumSvK / sumC) * 100 : 0;
+                var avoidOnPct = sumImpK > 0 ? (sumOff / sumImpK) * 100 : 100;
+                var cumSv = active[n - 1].cumSavedThb;
+                var roiPct = netCapex > 0 ? (cumSv / netCapex) * 100 : 0;
+                var pbDays = avgSvB > 0 ? Math.ceil(netCapex / avgSvB) : 0;
+                var pbYears = avgSvB > 0 ? (netCapex / (avgSvB * 365)) : 0;
+
+
+                document.getElementById("kpi-days-badge").textContent = n + " วัน";
+                document.getElementById("kpi-saved-thb").textContent = fmtThb(sumSvB);
+                document.getElementById("kpi-avg-saved-thb").textContent = fmtThb(avgSvB);
+                document.getElementById("kpi-monthly-est").textContent = "~฿" + Math.round(avgSvB * 30.4).toLocaleString("th-TH");
+                document.getElementById("kpi-net-capex-badge").textContent = "ทุน ฿" + netCapex.toLocaleString("th-TH");
+                document.getElementById("kpi-roi-pct").textContent = roiPct.toFixed(2) + "%";
+                document.getElementById("kpi-roi-fraction").textContent = "฿" + Math.round(cumSv).toLocaleString("th-TH") + " / ฿" + Math.round(netCapex / 1000) + "k";
+                document.getElementById("kpi-roi-bar").style.width = Math.min(100, Math.max(4, roiPct * 6)) + "%";
+                document.getElementById("kpi-payback-years").textContent = pbYears.toFixed(1) + " ปี (" + pbDays.toLocaleString("th-TH") + " วัน)";
+                document.getElementById("kpi-total-yield").textContent = sumY.toFixed(1);
+                document.getElementById("kpi-total-load").textContent = sumC.toFixed(1) + " kWh";
+                document.getElementById("kpi-saved-kwh").textContent = sumSvK.toFixed(1) + " kWh";
+                document.getElementById("kpi-self-reliance").textContent = selfPct.toFixed(1) + "%";
+                document.getElementById("kpi-import-kwh").textContent = sumImpK.toFixed(1) + " kWh";
+                document.getElementById("kpi-import-thb").textContent = fmtThb(sumImpB);
+                document.getElementById("kpi-offpeak-kwh").textContent = sumOff.toFixed(1);
+                document.getElementById("kpi-onpeak-kwh").textContent = sumOn.toFixed(1);
+                document.getElementById("kpi-avoid-onpeak-pct").textContent = avoidOnPct.toFixed(1) + "%";
+
+
+                renderComboChart(active);
+                renderDonutChart(sumSvK, sumOff, sumOn, sumC);
+                renderCardsAndTable(active, { n: n, sumY: sumY, sumC: sumC, sumCh: sumCh, sumDi: sumDi, sumImpK: sumImpK, sumOn: sumOn, sumOff: sumOff, sumImpB: sumImpB, sumSvK: sumSvK, sumSvB: sumSvB, selfPct: selfPct, cumSv: cumSv, roiPct: roiPct });
+            }
+
+
+            function renderComboChart(data) {
+                var box = document.getElementById("roiSvgContainer");
+                var W = 680, H = 285, pL = 48, pR = 52, pT = 26, pB = 38;
+                var pW = W - pL - pR, pH = H - pT - pB;
+                var maxS = 120, maxR = 0.2;
+                data.forEach(function (d) {
+                    if (d.savedThb > maxS) maxS = d.savedThb;
+                    if (d.cumRoiPct > maxR) maxR = d.cumRoiPct;
+                });
+                maxS = Math.ceil(maxS / 20) * 20;
+                maxR = Math.ceil(maxR * 12) / 10;
+
+
+                var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">'];
+                for (var t = 0; t <= 4; t++) {
+                    var r = t / 4, y = pT + pH - (r * pH);
+                    out.push('<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e2e8f0" stroke-dasharray="' + (t ? '3,3' : '0') + '"/>');
+                    out.push('<text x="' + (pL - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#059669" font-weight="600">฿' + Math.round(r * maxS) + '</text>');
+                    out.push('<text x="' + (W - pR + 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="start" font-size="11" fill="#1d4ed8" font-weight="600">' + (r * maxR).toFixed(2) + '%</text>');
+                }
+                var step = pW / data.length, barW = Math.min(34, Math.max(12, step * 0.56)), pts = [];
+                data.forEach(function (d, i) {
+                    var cx = pL + i * step + step / 2;
+                    var bh = (d.savedThb / maxS) * pH;
+                    var by = pT + pH - bh;
+                    var ry = pT + pH - (d.cumRoiPct / maxR) * pH;
+                    pts.push(cx.toFixed(1) + "," + ry.toFixed(1));
+                    out.push('<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="5" fill="#10b981" opacity="0.9"/>');
+                    if (data.length <= 16) out.push('<text x="' + cx.toFixed(1) + '" y="' + (by - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#047857" font-weight="700">฿' + Math.round(d.savedThb) + '</text>');
+                    out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10.5" fill="#475569" font-weight="600">' + d.dayLabel.split(" ")[0] + '</text>');
+                });
+                if (pts.length > 1) out.push('<polyline fill="none" stroke="#1d4ed8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(" ") + '"/>');
+                data.forEach(function (d, i) {
+                    var cx = pL + i * step + step / 2;
+                    var ry = pT + pH - (d.cumRoiPct / maxR) * pH;
+                    out.push('<circle cx="' + cx.toFixed(1) + '" cy="' + ry.toFixed(1) + '" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>');
+                    var tip = "<strong>" + d.dayLabel + "</strong><br>ประหยัด: <b style='color:#34d399'>" + fmtThb(d.savedThb) + "</b> (" + d.savedKwh.toFixed(1) + " kWh)<br>สะสม: <b>" + fmtThb(d.cumSavedThb) + "</b><br>ROI: <b style='color:#93c5fd'>" + d.cumRoiPct.toFixed(3) + "%</b>";
+                    out.push('<rect class="svg-tip-zone" data-tip="' + encodeURIComponent(tip) + '" x="' + (pL + i * step).toFixed(1) + '" y="' + pT + '" width="' + step.toFixed(1) + '" height="' + pH + '" fill="transparent" style="cursor:pointer"/>');
+                });
+                out.push('</svg>');
+                box.innerHTML = out.join("");
+            }
+
+
+            function renderDonutChart(sv, offP, onP, totalCons) {
+                var box = document.getElementById("donutSvgContainer");
+                var tot = (sv + offP + onP) || 1;
+                document.getElementById("mix-solar-pct").textContent = (sv / tot * 100).toFixed(1) + "%";
+                document.getElementById("mix-solar-kwh").textContent = sv.toFixed(1) + " kWh";
+                document.getElementById("mix-offpeak-pct").textContent = (offP / tot * 100).toFixed(1) + "%";
+                document.getElementById("mix-offpeak-kwh").textContent = offP.toFixed(1) + " kWh";
+                document.getElementById("mix-onpeak-pct").textContent = (onP / tot * 100).toFixed(1) + "%";
+                document.getElementById("mix-onpeak-kwh").textContent = onP.toFixed(1) + " kWh";
+
+
+                var R = 74, C = 2 * Math.PI * R, off = 0;
+                var segs = [
+                    { l: "โซลาร์ + แบต", v: sv, c: "#059669" },
+                    { l: "ซื้อ Off-Peak", v: offP, c: "#3b82f6" },
+                    { l: "ซื้อ On-Peak", v: onP, c: "#e11d48" }
+                ];
+                var svg = ['<svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="' + R + '" fill="none" stroke="#f1f5f9" stroke-width="26"/>'];
+                segs.forEach(function (s) {
+                    if (s.v <= 0) return;
+                    var len = (s.v / tot) * C;
+                    var tip = "<strong>" + s.l + "</strong><br>" + s.v.toFixed(1) + " kWh (" + (s.v / tot * 100).toFixed(1) + "%)";
+                    svg.push('<circle class="svg-tip-zone" data-tip="' + encodeURIComponent(tip) + '" cx="105" cy="105" r="' + R + '" fill="none" stroke="' + s.c + '" stroke-width="26" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 105 105)"/>');
+                    off += len;
+                });
+                svg.push('<text x="105" y="99" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">ใช้ไฟรวม</text>');
+                svg.push('<text x="105" y="120" text-anchor="middle" font-size="18" fill="#0f172a" font-weight="800">' + totalCons.toFixed(1) + '</text>');
+                svg.push('<text x="105" y="135" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">kWh</text></svg>');
+                box.innerHTML = svg.join("");
+            }
+
+
+            function renderCardsAndTable(data, t) {
+                var desc = data.slice().reverse();
+
+
+                // 1. iPhone-Friendly Card View
+                document.getElementById("cardsListView").innerHTML = desc.map(function (r) {
+                    var badge = r.isHoliday
+                        ? '<span class="badge badge-blue">' + r.touType + '</span>'
+                        : '<span class="badge badge-slate">' + r.touType + '</span>';
+                    var soc = r.peakSoc === 100 ? '<span class="badge badge-emerald">SOC 100%</span>' : '<span class="badge badge-slate">SOC ' + r.peakSoc + '%</span>';
+                    return '<div class="day-card">' +
+                        '<div class="day-card-top">' +
+                            '<div><div style="font-weight:800;font-size:0.94rem;">' + r.dayLabel + '</div><div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">' + badge + soc + '</div></div>' +
+                            '<div style="text-align:right;"><div style="font-size:0.7rem;color:var(--text-muted);">ประหยัด</div><div style="font-weight:800;font-size:1.05rem;color:var(--emerald-700);">' + fmtThb(r.savedThb) + '</div></div>' +
+                        '</div>' +
+                        '<div class="day-card-metrics">' +
+                            '<div><div class="day-metric-label">ผลิต Yield</div><div class="day-metric-val" style="color:var(--amber-600);">' + r.yield.toFixed(1) + ' kWh</div></div>' +
+                            '<div><div class="day-metric-label">ใช้รวม</div><div class="day-metric-val">' + r.consumption.toFixed(1) + ' kWh</div></div>' +
+                            '<div><div class="day-metric-label">ซื้อ TOU</div><div class="day-metric-val" style="color:var(--blue-700);">' + fmtThb(r.importCostThb) + '</div></div>' +
+                            '<div><div class="day-metric-label">On-Peak</div><div class="day-metric-val" style="color:' + (r.onPeak > 0 ? 'var(--rose-600)' : 'var(--text-muted)') + ';">' + r.onPeak.toFixed(1) + ' kWh</div></div>' +
+                            '<div><div class="day-metric-label">Off-Peak</div><div class="day-metric-val" style="color:var(--blue-600);">' + r.offPeak.toFixed(1) + ' kWh</div></div>' +
+                            '<div><div class="day-metric-label">ROI สะสม</div><div class="day-metric-val" style="color:var(--blue-700);">' + r.cumRoiPct.toFixed(2) + '%</div></div>' +
+                        '</div>' +
+                        '<div class="day-card-footer">' +
+                            '<span style="color:var(--text-secondary);">ลดซื้อไฟ <strong>' + r.savedKwh.toFixed(1) + ' kWh</strong> (' + r.selfReliancePct.toFixed(0) + '%)</span>' +
+                            '<button type="button" class="btn-delete" data-del-date="' + r.date + '">ลบ</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join("");
+
+
+                // 2. iPad / Desktop Table View
+                document.getElementById("logTableBody").innerHTML = desc.map(function (r) {
+                    var onHtml = r.onPeak > 0 ? '<strong style="color:var(--rose-600)">' + r.onPeak.toFixed(1) + '</strong>' : '<span style="color:var(--text-muted)">0.0</span>';
+                    var soc = r.peakSoc === 100 ? '<span class="badge badge-emerald">100%</span>' : '<span class="badge badge-slate">' + r.peakSoc + '%</span>';
+                    return '<tr>' +
+                        '<td><strong>' + r.dayLabel + '</strong><div style="font-size:0.68rem;color:var(--text-muted)">' + r.touType + '</div></td>' +
+                        '<td style="color:var(--amber-600);font-weight:600">' + r.yield.toFixed(1) + '</td>' +
+                        '<td>' + r.consumption.toFixed(1) + '</td>' +
+                        '<td style="color:var(--text-secondary)">' + r.charge.toFixed(1) + '/' + r.discharge.toFixed(1) + '</td>' +
+                        '<td>' + r.totalImport.toFixed(1) + '</td>' +
+                        '<td>' + onHtml + '</td>' +
+                        '<td style="color:var(--blue-600);font-weight:600">' + r.offPeak.toFixed(1) + '</td>' +
+                        '<td>' + fmtThb(r.importCostThb) + '</td>' +
+                        '<td style="color:var(--emerald-700);font-weight:600">' + r.savedKwh.toFixed(1) + ' (' + r.selfReliancePct.toFixed(0) + '%)</td>' +
+                        '<td class="col-highlight" style="color:var(--emerald-700);font-weight:700">' + fmtThb(r.savedThb) + '</td>' +
+                        '<td class="col-highlight">' + fmtThb(r.cumSavedThb) + '</td>' +
+                        '<td class="col-highlight" style="color:var(--blue-700);font-weight:700">' + r.cumRoiPct.toFixed(2) + '%</td>' +
+                        '<td style="text-align:center">' + soc + '</td>' +
+                        '<td style="text-align:center"><button type="button" class="btn-delete" data-del-date="' + r.date + '">ลบ</button></td>' +
+                    '</tr>';
+                }).join("");
+
+
+                var n = t.n || 1;
+                document.getElementById("logTableFoot").innerHTML =
+                    '<tr><td>รวม (' + t.n + ' วัน)</td><td style="color:var(--amber-600)">' + t.sumY.toFixed(1) + '</td><td>' + t.sumC.toFixed(1) + '</td><td>' + t.sumCh.toFixed(1) + '/' + t.sumDi.toFixed(1) + '</td><td>' + t.sumImpK.toFixed(1) + '</td><td style="color:var(--rose-600)">' + t.sumOn.toFixed(1) + '</td><td style="color:var(--blue-700)">' + t.sumOff.toFixed(1) + '</td><td>' + fmtThb(t.sumImpB) + '</td><td style="color:var(--emerald-700)">' + t.sumSvK.toFixed(1) + ' (' + t.selfPct.toFixed(1) + '%)</td><td class="col-highlight" style="color:var(--emerald-700)">' + fmtThb(t.sumSvB) + '</td><td class="col-highlight">' + fmtThb(t.cumSv) + '</td><td class="col-highlight" style="color:var(--blue-700)">' + t.roiPct.toFixed(2) + '%</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>' +
+                    '<tr class="avg-row"><td>เฉลี่ย/วัน</td><td>' + (t.sumY / n).toFixed(1) + '</td><td>' + (t.sumC / n).toFixed(1) + '</td><td>' + (t.sumCh / n).toFixed(1) + '/' + (t.sumDi / n).toFixed(1) + '</td><td>' + (t.sumImpK / n).toFixed(1) + '</td><td>' + (t.sumOn / n).toFixed(2) + '</td><td>' + (t.sumOff / n).toFixed(1) + '</td><td>' + fmtThb(t.sumImpB / n) + '</td><td>' + (t.sumSvK / n).toFixed(1) + '</td><td class="col-highlight" style="color:var(--emerald-700)">' + fmtThb(t.sumSvB / n) + '</td><td class="col-highlight">—</td><td class="col-highlight">+' + (t.roiPct / n).toFixed(3) + '%</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>';
+            }
+
+
+            // Document-level Event Delegation (reliable on iOS Safari & Preview iframes)
+            document.addEventListener("click", function (e) {
+                var target = e.target;
+
+
+                var presetBtn = target.closest(".preset-btn");
+                if (presetBtn) { applyPreset(presetBtn.getAttribute("data-preset")); return; }
+
+
+                var viewBtn = target.closest("[data-view]");
+                if (viewBtn) { setViewMode(viewBtn.getAttribute("data-view")); return; }
+
+
+                var delBtn = target.closest("[data-del-date]");
+                if (delBtn) {
+                    if (state.logs.length <= 1) { showToast("ต้องเหลือข้อมูลอย่างน้อย 1 วัน"); return; }
+                    var dDel = delBtn.getAttribute("data-del-date");
+                    state.logs = state.logs.filter(function (r) { return r.date !== dDel; });
+                    persistLogs();
+                    applyPreset(state.preset === "custom" ? "lifetime" : state.preset);
+                    showToast("ลบข้อมูลแล้ว");
+                    return;
+                }
+
+
+                if (target.closest("#btnRefreshSupabase")) { refreshFromSupabase(false); loadInverterTemp(document.getElementById("tempDateInput").value, true); return; }
+                if (target.closest("#btnRefreshTemp")) { loadInverterTemp(document.getElementById("tempDateInput").value, false); return; }
+                if (target.closest("#btnQuickPushSupabase")) { pushLogsToSupabase(); return; }
+                if (target.closest("#btnOpenAddModal")) {
+                    var last = new Date(state.logs[state.logs.length - 1].date + "T00:00:00");
+                    last.setDate(last.getDate() + 1);
+                    document.getElementById("inpDate").value = last.toISOString().split("T")[0];
+                    document.getElementById("addLogModal").classList.add("open");
+                    return;
+                }
+                if (target.closest("#btnCloseModalX") || target.closest("#btnCancelModal") || target.id === "addLogModal") {
+                    document.getElementById("addLogModal").classList.remove("open");
+                    return;
+                }
+                if (target.closest("#btnOpenSupabaseModal")) {
+                    document.getElementById("inpSbUrl").value = state.sbUrl;
+                    document.getElementById("inpSbKey").value = state.sbKey;
+                    document.getElementById("supabaseModal").classList.add("open");
+                    return;
+                }
+                if (target.closest("#btnCloseSbModalX") || target.id === "supabaseModal") {
+                    document.getElementById("supabaseModal").classList.remove("open");
+                    return;
+                }
+                if (target.closest("#btnResetSbConfig")) {
+                    state.sbUrl = DEFAULT_SB_URL;
+                    state.sbKey = DEFAULT_SB_KEY;
+                    document.getElementById("inpSbUrl").value = state.sbUrl;
+                    document.getElementById("inpSbKey").value = state.sbKey;
+                    persistSb();
+                    showToast("รีเซ็ตค่าเริ่มต้น Supabase แล้ว");
+                    return;
+                }
+                if (target.closest("#btnPushLogsInModal")) {
+                    state.sbUrl = document.getElementById("inpSbUrl").value.trim() || DEFAULT_SB_URL;
+                    state.sbKey = document.getElementById("inpSbKey").value.trim() || DEFAULT_SB_KEY;
+                    persistSb();
+                    document.getElementById("supabaseModal").classList.remove("open");
+                    pushLogsToSupabase();
+                    return;
+                }
+                if (target.closest("#btnResetDefault")) {
+                    state.logs = cloneDefaults();
+                    try { window.localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+                    applyPreset("lifetime");
+                    showToast("รีเซ็ตข้อมูลกลับเป็น 15 วันเริ่มต้นแล้ว");
+                    return;
+                }
+                if (!target.closest(".svg-tip-zone")) {
+                    document.getElementById("chartTooltip").style.display = "none";
+                }
+            });
+
+
+            document.addEventListener("change", function (e) {
+                if (e.target.id === "taxBracketSelect") {
+                    state.taxRate = parseFloat(e.target.value) || 0;
+                    renderAll();
+                } else if (e.target.id === "startDateInput" || e.target.id === "endDateInput") {
+                    state.preset = "custom";
+                    document.querySelectorAll(".preset-btn").forEach(function (b) { b.classList.remove("active"); });
+                    document.getElementById("partialDataBanner").classList.remove("show");
+                    renderAll();
+                } else if (e.target.id === "tempDateInput") {
+                    loadInverterTemp(e.target.value, false);
+                }
+            });
+
+
+            document.getElementById("addLogForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var dVal = document.getElementById("inpDate").value;
+                var meta = inferTou(dVal, document.getElementById("inpDayType").value);
+                var entry = {
+                    date: dVal,
+                    dayLabel: formatThaiDayLabel(dVal),
+                    touType: meta.touType,
+                    isHoliday: meta.isHoliday,
+                    yield: parseFloat(document.getElementById("inpYield").value) || 0,
+                    consumption: parseFloat(document.getElementById("inpCons").value) || 0,
+                    charge: parseFloat(document.getElementById("inpCharge").value) || 0,
+                    discharge: parseFloat(document.getElementById("inpDischarge").value) || 0,
+                    onPeak: parseFloat(document.getElementById("inpOnPeak").value) || 0,
+                    offPeak: parseFloat(document.getElementById("inpOffPeak").value) || 0,
+                    peakSoc: parseInt(document.getElementById("inpPeakSoc").value, 10) || 100
+                };
+                var idx = state.logs.findIndex(function (r) { return r.date === dVal; });
+                if (idx >= 0) state.logs[idx] = entry; else state.logs.push(entry);
+                state.logs.sort(function (a, b) { return a.date.localeCompare(b.date); });
+                persistLogs();
+                document.getElementById("addLogModal").classList.remove("open");
+                document.getElementById("addLogForm").reset();
+                applyPreset(state.preset === "custom" ? "lifetime" : state.preset);
+                showToast("บันทึกข้อมูล " + entry.dayLabel + " เรียบร้อย");
+            });
+
+
+            document.getElementById("supabaseConfigForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                state.sbUrl = document.getElementById("inpSbUrl").value.trim() || DEFAULT_SB_URL;
+                state.sbKey = document.getElementById("inpSbKey").value.trim() || DEFAULT_SB_KEY;
+                persistSb();
+                document.getElementById("supabaseModal").classList.remove("open");
+                refreshFromSupabase(false);
+                loadInverterTemp(document.getElementById("tempDateInput").value, true);
+            });
+
+
+            // SVG Hover & Touch Tooltip
+            function showTip(x, y, encoded) {
+                var tip = document.getElementById("chartTooltip");
+                tip.innerHTML = decodeURIComponent(encoded);
+                tip.style.display = "block";
+                tip.style.left = Math.min(window.innerWidth - 260, Math.max(10, x + 10)) + "px";
+                tip.style.top = Math.max(10, y - 80) + "px";
+            }
+
+
+            document.addEventListener("mousemove", function (e) {
+                var z = e.target.closest(".svg-tip-zone");
+                if (z) showTip(e.clientX, e.clientY, z.getAttribute("data-tip"));
+            });
+
+
+            document.addEventListener("touchstart", function (e) {
+                var z = e.target.closest(".svg-tip-zone");
+                if (z && e.touches && e.touches[0]) {
+                    showTip(e.touches[0].clientX, e.touches[0].clientY, z.getAttribute("data-tip"));
+                }
+            }, { passive: true });
+
+
+            // Init
+            loadState();
+            setViewMode(state.viewMode);
+            applyPreset("lifetime");
+
+
+            var todayThai = getThaiTodayStr();
+            document.getElementById("tempDateInput").value = todayThai;
+            loadInverterTemp(todayThai, true);
+            refreshFromSupabase(true);
+        })();
+    </script>
+</body>
+</html>
