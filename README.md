@@ -1,7 +1,7 @@
 # Solar & Energy ROI Dashboard
 
-iPhone & iPad friendly static web dashboard (frontend shell) for Solar & Energy ROI monitoring, designed to sync with Supabase (`solar_telemetry`, `solar_daily_summary`).
+Static web dashboard hosted on GitHub Pages with **Supabase Auth (Email + Password)**.
 
-- **Live URL (GitHub Pages)**: https://ekkarat-c.github.io/solar-energy-roi-dashboard/
-- **Privacy (Approach A)**: No API keys, tokens, or household utility/billing logs are stored in this public repository.
-- Enter your Supabase URL and Anon/Publishable Key in the Settings dialog inside the app; values are saved locally in your browser's `localStorage`.
+- **Live URL**: https://ekkarat-c.github.io/solar-energy-roi-dashboard/
+- **Security**: Only the non-secret Supabase Publishable Key (`sb_publishable_...`) is included in the frontend. All database tables are locked down with Row Level Security (RLS) to the `authenticated` role only.
+- Sign in with your Supabase Auth email & password — no manual API key entry required.
